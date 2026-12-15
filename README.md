@@ -22,6 +22,10 @@ Other languages:
   `["main", "unnamed"]` when **Route unnamed items separately** is enabled.
 - **Host logging:** `host.log(host.LogLevel.INFO, ...)` emits structured info
   logs during execution.
+- **Package and node icons:** `manifest.toml` declares `assets/hello.svg`
+  under `[icons]` and uses it as the package icon (`icon = "plugin:hello"`);
+  the node selects the same icon with `plugin:hello` in its descriptor. The
+  Plugins page, the palette and the canvas show it (Wormation v0.20.0+).
 - **Postman Echo & dummy HTTP credential:** `manifest.toml` requests
   `hosts = ["postman-echo.com"]` and `http_credential = true`. The node works
   offline with zero grants approved; approving those capabilities enables the
@@ -31,7 +35,7 @@ Other languages:
 
 ## Try the prebuilt release
 
-1. Download `hello-python-1.0.0.wormation-plugin` from
+1. Download `hello-python-1.2.0.wormation-plugin` from
    [GitHub Releases](https://github.com/wormation/plugin-hello-python/releases).
 2. In your Wormation tenant, open **Admin settings → Plugins → Upload package**
    and select the `.wormation-plugin` file (not a raw `.wasm` file).
@@ -75,6 +79,9 @@ update these identifiers together before your first release:
    helper.
 5. Reset `version = "1.0.0"` in `manifest.toml`. Keep `wit/node.wit` aligned
    with the target Wormation host.
+6. Replace `assets/hello.svg` with your own plain SVG icon, or remove `icon`
+   and `[icons]` from `manifest.toml` and use a built-in icon name such as
+   `message-square` in the descriptor.
 
 ## Release on GitHub without a local compiler
 
@@ -103,6 +110,9 @@ Prerequisites: `uv` with `uvx` (`build.sh` runs `componentize-py@0.26.0` with
 and runtime supporting `wormation:node@0.2.0`. Stubbed WASI is suitable for deterministic
 transforms, not for generating cryptographic secrets.
 
+Package and node icons need Wormation v0.20.0 or later on the packer,
+servers and workers; older versions reject `icon` and `[icons]`.
+
 ```sh
 sh build.sh
 python3 check.py
@@ -119,9 +129,9 @@ cli="${WORMATION_SERVER:-wormation-server}"
 "$cli" plugin pack \
   --manifest manifest.toml \
   --component plugin.wasm \
-  --output hello-python-1.1.0.wormation-plugin
+  --output hello-python-1.2.0.wormation-plugin
 
-"$cli" plugin test hello-python-1.1.0.wormation-plugin \
+"$cli" plugin test hello-python-1.2.0.wormation-plugin \
   --items items.json \
   --config config.json
 ```

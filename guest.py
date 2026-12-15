@@ -106,7 +106,7 @@ class HelloPython:
                 display_name="Hello World (Python)",
                 category="Examples",
                 description="Formats a greeting using host-rendered fields, dynamic ports, and an optional Postman Echo call.",
-                icon="message-square",
+                icon="plugin:hello",
                 inputs=["main"],
                 outputs=["main"],
                 dynamic_outputs=True,
