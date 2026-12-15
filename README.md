@@ -99,8 +99,8 @@ pipeline instead of unsigned GitHub releases.
 
 Prerequisites: `uv` with `uvx` (`build.sh` runs `componentize-py@0.26.0` with
 `--stub-wasi`), Python 3.11+, and `wormation-server` on `PATH` (or
-`WORMATION_SERVER=/abs/path/to/wormation-server`). Tested with Wormation
-0.15.0, WIT `rustmation:node@0.2.0`. Stubbed WASI is suitable for deterministic
+`WORMATION_SERVER=/abs/path/to/wormation-server`). Use a packer, CI verifier
+and runtime supporting `wormation:node@0.2.0`. Stubbed WASI is suitable for deterministic
 transforms, not for generating cryptographic secrets.
 
 ```sh
@@ -119,9 +119,9 @@ cli="${WORMATION_SERVER:-wormation-server}"
 "$cli" plugin pack \
   --manifest manifest.toml \
   --component plugin.wasm \
-  --output hello-python-1.0.0.wormation-plugin
+  --output hello-python-1.1.0.wormation-plugin
 
-"$cli" plugin test hello-python-1.0.0.wormation-plugin \
+"$cli" plugin test hello-python-1.1.0.wormation-plugin \
   --items items.json \
   --config config.json
 ```
