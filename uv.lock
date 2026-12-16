@@ -27,10 +27,14 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "componentize-py", specifier = "==0.26.0" },
-    { name = "wormation-plugin-sdk", git = "https://github.com/wormation/plugin-sdk?rev=2b893f1a398250a13107530b93f6a823414d465b" },
+    { name = "wormation-plugin-sdk", specifier = "==0.1.0" },
 ]
 
 [[package]]
 name = "wormation-plugin-sdk"
 version = "0.1.0"
-source = { git = "https://github.com/wormation/plugin-sdk?rev=2b893f1a398250a13107530b93f6a823414d465b#2b893f1a398250a13107530b93f6a823414d465b" }
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4b/92/f0db6e67d5fe70bdc66ded0456ae4e519c3aa261d75501b1828c1f64d212/wormation_plugin_sdk-0.1.0.tar.gz", hash = "sha256:8efbd52f539848d61d03a5011730bfb24b945170fc1bccefc84a717a10033a83", size = 5866, upload-time = "2026-12-16T13:04:01.862Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cb/f9/b7344160ea0c70b91168711a0749086d6a991be4beb01cec0953f2d964d0/wormation_plugin_sdk-0.1.0-py3-none-any.whl", hash = "sha256:3ee296eb7cbc0654457af41897cad59fde29431073f2bc66af69fe41c097503c", size = 10891, upload-time = "2026-12-16T13:04:00.761Z" },
+]
