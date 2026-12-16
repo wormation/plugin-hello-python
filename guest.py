@@ -1,15 +1,12 @@
 import json
 
-from componentize_py_types import Err
-from wit.exports.wormation.node_v0_2 import node
-from wit.imports.wormation.node_v0_2 import host
-from wit.imports.wormation.node_v0_2.types import (
-    Descriptor,
-    NodeError_Config,
-    NodeError_Execution,
-    NodeResult_Output,
-    PortItems,
-)
+from wormation_plugin_sdk.guest import Err, host, node, types
+
+Descriptor = types.Descriptor
+NodeError_Config = types.NodeError_Config
+NodeError_Execution = types.NodeError_Execution
+NodeResult_Output = types.NodeResult_Output
+PortItems = types.PortItems
 
 POSTMAN_ECHO_URL = "https://postman-echo.com/post"
 MAX_ECHO_ITEMS = 10

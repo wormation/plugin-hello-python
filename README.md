@@ -77,8 +77,9 @@ update these identifiers together before your first release:
 4. If your plugin needs no outbound HTTP calls or credentials, set `hosts = []`
    and `http_credential = false` in `manifest.toml` and remove the Postman Echo
    helper.
-5. Reset `version = "1.0.0"` in `manifest.toml`. Keep `wit/node.wit` aligned
-   with the target Wormation host.
+5. Reset `version = "1.0.0"` in `manifest.toml`. Keep the pinned
+   [SDK](https://github.com/wormation/plugin-sdk), `uv.lock`
+   and `sdk-wit.sha256` aligned with the target host.
 6. Replace `assets/hello.svg` with your own plain SVG icon, or remove `icon`
    and `[icons]` from `manifest.toml` and use a built-in icon name such as
    `message-square` in the descriptor.
@@ -104,7 +105,7 @@ pipeline instead of unsigned GitHub releases.
 
 ## Build, test and pack locally
 
-Prerequisites: `uv` with `uvx` (`build.sh` runs `componentize-py@0.26.0` with
+Prerequisites: `uv` (`build.sh` runs `componentize-py@0.26.0` with
 `--stub-wasi`), Python 3.11+, and `wormation-server` on `PATH` (or
 `WORMATION_SERVER=/abs/path/to/wormation-server`). Use a packer, CI verifier
 and runtime supporting `wormation:node@0.2.0`. Stubbed WASI is suitable for deterministic
@@ -118,7 +119,8 @@ sh build.sh
 python3 check.py
 ```
 
-`build.sh` compiles `guest.py` and `wit/node.wit` into `plugin.wasm` with WASI
+`build.sh` uses `uv run --locked`, verifies the installed `wormation_plugin_sdk`
+contract and compiles `guest.py` into `plugin.wasm` with WASI
 stubbed. `check.py` verifies both `plugin.wasm` and a temporary package offline
 (defaults, rich fields, dynamic ports, hidden field handling, invalid configs,
 and denied HTTP). Initial compilation of the embedded Python runtime can take a
