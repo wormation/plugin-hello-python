@@ -27,14 +27,14 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "componentize-py", specifier = "==0.26.0" },
-    { name = "wormation-plugin-sdk", specifier = "==0.1.0" },
+    { name = "wormation-plugin-sdk", specifier = "==0.2.0" },
 ]
 
 [[package]]
 name = "wormation-plugin-sdk"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4b/92/f0db6e67d5fe70bdc66ded0456ae4e519c3aa261d75501b1828c1f64d212/wormation_plugin_sdk-0.1.0.tar.gz", hash = "sha256:8efbd52f539848d61d03a5011730bfb24b945170fc1bccefc84a717a10033a83", size = 5866, upload-time = "2026-12-16T13:04:01.862Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/96/ca/9dd1fd4240b5126f20609d411797fcd14583766e58c58619006814331a7d/wormation_plugin_sdk-0.2.0.tar.gz", hash = "sha256:d1a8d5bb8d26d320574a730821068c2ab858b263567c1a4d23e7e48d8c9b981b", size = 8603, upload-time = "2026-12-17T00:00:54.804Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cb/f9/b7344160ea0c70b91168711a0749086d6a991be4beb01cec0953f2d964d0/wormation_plugin_sdk-0.1.0-py3-none-any.whl", hash = "sha256:3ee296eb7cbc0654457af41897cad59fde29431073f2bc66af69fe41c097503c", size = 10891, upload-time = "2026-12-16T13:04:00.761Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/89/5f40845cfbf355a5f97cd47f25feae868787aec2c0adb4ff09581c57ff9c/wormation_plugin_sdk-0.2.0-py3-none-any.whl", hash = "sha256:3895044eafd3da7dd2f9f1c88d4543187f2146ef1b828823088dab73dd87c585", size = 19726, upload-time = "2026-12-17T00:00:53.801Z" },
 ]
