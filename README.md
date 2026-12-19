@@ -18,6 +18,8 @@ Other languages:
   (`greeting` with `showIf`), `text` (`note`), `number` (`repeat`, `1..=5`),
   `boolean` (`uppercase`, `splitUnnamed`, `callPostmanEcho`), and `keyValue`
   (`extraFields`), plus Wormation runtime expressions (`{{ $json.* }}`).
+  `guest.py` builds and serializes the form once at module scope using
+  `wormation_plugin_sdk.forms` from SDK 0.3.0.
 - **Dynamic output ports:** `output_ports` returns `["main"]` by default and
   `["main", "unnamed"]` when **Route unnamed items separately** is enabled.
 - **Host logging:** `host.log(host.LogLevel.INFO, ...)` emits structured info
@@ -86,7 +88,7 @@ update these identifiers together before your first release:
 
 ## Try the optional 0.3 clock
 
-With an extended host and SDK 0.2.0, `sh build.sh clock` selects the
+With an extended host and SDK 0.3.0, `sh build.sh clock` selects the
 `plugin-v3` world and verifies `clock-wit.sha256`. `clock.py` returns host
 UTC milliseconds with each input's original index. Keep `clock.toml` in
 sync with its descriptor. The default Hello build still uses the 0.2 world.
@@ -117,6 +119,13 @@ manually. For signature-required installations, use a separate trusted signing
 pipeline instead of unsigned GitHub releases.
 
 ## Build, test and pack locally
+
+With [just](https://just.systems/), run `just package` to build and write
+`<id>-<version>.wormation-plugin` in the repository root using `manifest.toml`.
+Run `just build` for WASM only, `just test` for standard checks, or
+`just validate` for the full suite. Run `just` to list recipes.
+The recipes look for `WORMATION_SERVER`, then `wormation-server` on `PATH`,
+then `../wormation/target/debug/wormation-server`.
 
 Prerequisites: `uv` (`build.sh` runs `componentize-py@0.26.0` with
 `--stub-wasi`), Python 3.11+, and `wormation-server` on `PATH` (or
