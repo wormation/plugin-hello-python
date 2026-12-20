@@ -37,7 +37,7 @@ Other languages:
 
 ## Try the prebuilt release
 
-1. Download `hello-python-1.3.0.wormation-plugin` from
+1. Download `hello-python-1.4.0.wormation-plugin` from
    [GitHub Releases](https://github.com/wormation/plugin-hello-python/releases).
 2. In your Wormation tenant, open **Admin settings → Plugins → Upload package**
    and select the `.wormation-plugin` file (not a raw `.wasm` file).
@@ -85,6 +85,47 @@ update these identifiers together before your first release:
 6. Replace `assets/hello.svg` with your own plain SVG icon, or remove `icon`
    and `[icons]` from `manifest.toml` and use a built-in icon name such as
    `message-square` in the descriptor.
+
+### Return JSON from an HTTP integration
+
+The greeting keeps the input fields and adds `echo` only when requested.
+For a new integration that returns API records, see
+[`examples/http_items.py`](examples/http_items.py). It uses the SDK 0.3.0
+default world (`plugin`, WIT 0.2.0) and is separate from both shipped guests.
+
+Use the example's `CONFIG_SCHEMA` in your descriptor, adding any request fields
+before **Raw data (full response)**. Validate your operation and prepare one
+`host.HttpRequest` per input in order. Let the host inject credentials.
+In `execute`, pass the parsed config and the whole request list once:
+
+```python
+from examples.http_items import fetch_items
+from wormation_plugin_sdk.guest import types
+
+def execute_requests(config, requests):
+    return types.NodeResult_Output([fetch_items(config, requests)])
+```
+
+By default, `{"id":7,"body":"note"}` gives the next step `{{ $json.id }}`
+and `{{ $json.body }}`. A top-level list emits one item per entry in order,
+including duplicates. Objects keep their fields; other entries use `value`,
+including nested lists and `null`. A top-level `null` or empty response gives
+`[{}]`, while `[]` skips downstream actions. Scalars such as `false`, `0` and
+`""` keep their values under `value`. See the [fixtures](examples/http-items.json).
+
+The static `useRawData` checkbox defaults to `false`. Set it to `true` for one
+redacted `{status, headers, body}` per successful request, even for an empty
+list. Invalid flags fail before dispatch. HTTP failures, malformed JSON and
+limit violations stop execution. The example allows 16 requests, 100,000
+items and 16 MiB of serialized UTF-8 output per execution. Lower host limits
+still apply. Add service-specific error checks before mapping a successful reply.
+
+Hello 1.4.0 needs no migration. Changing an existing integration's default
+wrapper or item count is a breaking release. Keep prior versions and grants
+enabled for pinned runs. Approve the new version separately, upgrade a draft,
+save and reopen it, and check `{{ $json.body.id }}` → `{{ $json.id }}` and
+downstream action counts before publishing. To roll back, restore the previous
+revision without replaying writes.
 
 ## Try the optional 0.3 clock
 
@@ -141,9 +182,12 @@ sh build.sh
 python3 check.py
 ```
 
-`build.sh` uses `uv run --locked`, verifies the installed `wormation_plugin_sdk`
+Leave `SDK_WHEEL` unset to use the published SDK. `build.sh` uses
+`uv run --locked`, verifies the installed `wormation_plugin_sdk`
 contract and compiles `guest.py` into `plugin.wasm` with WASI
-stubbed. `check.py` verifies both `plugin.wasm` and a temporary package offline
+stubbed. `check.py` runs the mocked HTTP and Echo tests with temporary bindings
+generated from the installed WIT (`uv run --locked python -m unittest -v test_http_items`).
+It also verifies both `plugin.wasm` and a temporary package offline
 (defaults, rich fields, dynamic ports, hidden field handling, invalid configs,
 and denied HTTP). Initial compilation of the embedded Python runtime can take a
 minute on a debug host. To create a distributable package:
@@ -153,9 +197,9 @@ cli="${WORMATION_SERVER:-wormation-server}"
 "$cli" plugin pack \
   --manifest manifest.toml \
   --component plugin.wasm \
-  --output hello-python-1.3.0.wormation-plugin
+  --output hello-python-1.4.0.wormation-plugin
 
-"$cli" plugin test hello-python-1.3.0.wormation-plugin \
+"$cli" plugin test hello-python-1.4.0.wormation-plugin \
   --items items.json \
   --config config.json
 ```

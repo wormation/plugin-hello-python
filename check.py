@@ -12,6 +12,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--full", action="store_true", help="Run additional negative config checks")
 args = parser.parse_args()
 
+subprocess.run(["uv", "run", "--locked", "python", "-m", "unittest", "test_http_items"], check=True)
+
 cli = [os.getenv("WORMATION_SERVER", "wormation-server"), "plugin"]
 component = Path("plugin.wasm")
 print("SHA256", hashlib.sha256(component.read_bytes()).hexdigest())
