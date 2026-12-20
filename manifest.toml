@@ -1,5 +1,5 @@
 id = "hello-python"
-version = "1.4.0"
+version = "1.4.1"
 icon = "plugin:hello"
 kinds = ["example.hello-python"]
 hosts = ["postman-echo.com"]

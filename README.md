@@ -37,7 +37,7 @@ Other languages:
 
 ## Try the prebuilt release
 
-1. Download `hello-python-1.4.0.wormation-plugin` from
+1. Download `hello-python-1.4.1.wormation-plugin` from
    [GitHub Releases](https://github.com/wormation/plugin-hello-python/releases).
 2. In your Wormation tenant, open **Admin settings → Plugins → Upload package**
    and select the `.wormation-plugin` file (not a raw `.wasm` file).
@@ -120,7 +120,7 @@ limit violations stop execution. The example allows 16 requests, 100,000
 items and 16 MiB of serialized UTF-8 output per execution. Lower host limits
 still apply. Add service-specific error checks before mapping a successful reply.
 
-Hello 1.4.0 needs no migration. Changing an existing integration's default
+Hello 1.4.1 needs no migration. Changing an existing integration's default
 wrapper or item count is a breaking release. Keep prior versions and grants
 enabled for pinned runs. Approve the new version separately, upgrade a draft,
 save and reopen it, and check `{{ $json.body.id }}` → `{{ $json.id }}` and
@@ -197,9 +197,9 @@ cli="${WORMATION_SERVER:-wormation-server}"
 "$cli" plugin pack \
   --manifest manifest.toml \
   --component plugin.wasm \
-  --output hello-python-1.4.0.wormation-plugin
+  --output hello-python-1.4.1.wormation-plugin
 
-"$cli" plugin test hello-python-1.4.0.wormation-plugin \
+"$cli" plugin test hello-python-1.4.1.wormation-plugin \
   --items items.json \
   --config config.json
 ```
