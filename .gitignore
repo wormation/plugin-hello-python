@@ -1,5 +1,5 @@
-/target/
 /.venv/
+/.ruff_cache/
 /*.wasm
 /*.wormation-plugin
 __pycache__/

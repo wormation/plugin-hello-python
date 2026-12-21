@@ -1,5 +1,9 @@
 [project]
+# This describes the local build environment. Set the plugin version in manifest.toml.
 name = "hello-python-build"
 version = "0.0.0"
 requires-python = ">=3.11"
-dependencies = ["componentize-py==0.26.0", "wormation-plugin-sdk==0.3.0"]
+dependencies = [
+    "componentize-py==0.26.0",      # Compiles Python into a WebAssembly component.
+    "wormation-plugin-sdk==0.4.0",  # Supplies the form helpers and host interface.
+]

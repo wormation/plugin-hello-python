@@ -1,9 +1,16 @@
+# Keep the package ID stable across releases. Each upload needs a new version.
 id = "hello-python"
-version = "1.4.1"
-icon = "plugin:hello"
-kinds = ["example.hello-python"]
-hosts = ["postman-echo.com"]
-http_credential = true
+version = "2.0.0"
 
+# List every kind returned by guest.py's descriptors(). The default "plugin"
+# world uses protocol 0.2.0, so omit protocol and execution tables here.
+kinds = ["example.hello-python"]
+
+# An offline transform needs neither outbound hosts nor saved credentials.
+hosts = []
+http_credential = false
+
+# The package and node share this icon. The packer embeds the SVG at build time.
+icon = "plugin:hello"
 [icons]
 hello = "assets/hello.svg"

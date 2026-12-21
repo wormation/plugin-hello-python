@@ -4,6 +4,7 @@ on:
     branches: [main]
   pull_request:
 permissions:
+  # Checking a pull request only needs read access to the repository.
   contents: read
 jobs:
   check:
@@ -12,6 +13,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      # The action detects guest.py, runs build.sh and check.py, then packs the node.
       - uses: wormation/plugin-release-action@f5f650c7a234800c7486df34ac1c2747f0d1faff
         with:
           working-directory: .

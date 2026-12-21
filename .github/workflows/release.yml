@@ -1,8 +1,10 @@
 name: Release Wormation plugin
 on:
   push:
+    # Tag the version in manifest.toml with a leading v to publish a release.
     tags: ['v*']
 permissions:
+  # The release workflow uploads the built package as a GitHub release asset.
   contents: write
 jobs:
   release:
