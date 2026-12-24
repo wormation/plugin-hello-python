@@ -1,6 +1,6 @@
 # Keep the package ID stable across releases. Each upload needs a new version.
 id = "hello-python"
-version = "2.0.0"
+version = "2.0.1"
 
 # List every kind returned by guest.py's descriptors(). The default "plugin"
 # world uses protocol 0.2.0, so omit protocol and execution tables here.

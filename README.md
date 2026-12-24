@@ -88,7 +88,7 @@ Run `just package` or, after building this template, use a fresh output path:
 
 ```sh
 "$cli" plugin pack --manifest manifest.toml --component plugin.wasm \
-  --output hello-python-2.0.0.wormation-plugin
+  --output hello-python-2.0.1.wormation-plugin
 ```
 
 Upload the `.wormation-plugin` under **Admin settings → Plugins**, enable it,
