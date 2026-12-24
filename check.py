@@ -58,6 +58,12 @@ with tempfile.TemporaryDirectory() as tmp:
         )
         assert result.returncode != 0 and "greeting must be a non-empty string" in result.stderr, result
 
+    # Large inputs trigger Python's garbage collector, which must stay off in guest.py.
+    items = Path(tmp) / "large.json"
+    rows = [{"name": "Ada", "id": n, "lines": [{"n": i, "text": "x" * 40} for i in range(20)]} for n in range(1000)]
+    items.write_text(json.dumps(rows))
+    assert run_node(bundle, items) == {"main": [{**row, "message": "Hello Ada"} for row in rows]}
+
     if full:
         items = Path(tmp) / "items.json"
         items.write_text("[]")

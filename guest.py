@@ -1,8 +1,13 @@
 """Hello World: Wormation calls the three methods below through WebAssembly."""
+import gc
 import json
 
 from wormation_plugin_sdk import forms
 from wormation_plugin_sdk.guest import Err, node, types
+
+# Garbage collection reads a clock that the build stubs out, so a large input would
+# crash the node. Each run starts a fresh instance, so nothing accumulates.
+gc.disable()
 
 # Use the same default in the editor and when a caller omits the setting.
 DEFAULT_GREETING = "Hello"
